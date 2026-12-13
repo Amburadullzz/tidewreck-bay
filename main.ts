@@ -1,12 +1,17 @@
-// A working best-game-01 entry (Node 22, standard library only): the game is this directory's
-// game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
-// modules, no library and no network request), and the program hands it in. It copies game/ and
-// screenshots/ from beside this file to /output and writes /output/dossier.json, the summary the
-// judge reads, with the vendored make.fun library. A starting point, not a winner: Block Dodger, a
-// plain 2D canvas game where a paddle dodges falling blocks and catches coins, with a title screen,
-// score, lives and levels, game over and restart, flat colours and no sound. Build your own game
-// (any genre, any library you vendor under game/, or none), put your 3 or 4 PNG or JPEG screenshots
-// in screenshots/ (the first by name is the cover) and run it.
+// TIDEWRECK BAY — a hand-built 2D canvas fishing game, and the program that hands it in.
+//
+// The game lives in this directory's game/ folder as plain static files a desktop browser loads
+// offline: game/index.html plus its ES modules (config, state, water, boat, cast, fish, fight,
+// log, hud, input, shots, main), no library and no network request. You fish three spots (the
+// pier, the reef, deep water) through dawn, day, dusk and night: charge a cast with the left
+// mouse, set the hook on the bite inside a third of a second, then hold to reel and let go to
+// let the fish run while the tension stays out of the red. Catches are weighed, priced and
+// written into the day's ledger, which is also where the chandlery sells rods, lures and bait.
+//
+// This program does one job: it copies game/ and screenshots/ from beside this file to /output
+// and writes /output/dossier.json, the summary the judge reads, with the vendored make.fun
+// library. The three screenshots in screenshots/ are real renders of the game's own code, posed
+// by game/src/shots.js through ?shot=cover, ?shot=cast and ?shot=log.
 //
 // Serve it locally with `node serve.ts`, then open http://localhost:8080.
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
@@ -18,6 +23,10 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-game.ts';
 import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTES, INDEX_HTML_MAX_BYTES, type DossierCaps } from './vendor/makefun-game.ts';
+
+// The entry's identity, carried by the program that hands it in.
+export const GAME_NAME = 'Tidewreck Bay';
+export const GAME_VERSION = '1.0.0';
 
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
