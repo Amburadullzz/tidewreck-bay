@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidewreck Bay</title>
+<style>
+  :root {
+    --ink: #efe6d6;
+    --dim: rgba(239, 230, 214, 0.5);
+    --paper: #0b1119;
+  }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #03050a; }
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+    color: var(--ink);
+  }
+  #stage { position: relative; line-height: 0; }
+  #game {
+    display: block;
+    width: 1280px;
+    height: 720px;
+    background: #08111c;
+    touch-action: none;
+    cursor: crosshair;
+  }
+  /* The page's own HUD: one quiet line of type at the bottom edge, over the water. */
+  #hud {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+  #hint {
+    margin-bottom: 13px;
+    padding: 6px 16px;
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(246, 238, 224, 0.46);
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85);
+    white-space: nowrap;
+    transition: color 220ms ease;
+  }
+  #hint.hot { color: rgba(255, 214, 150, 0.92); }
+  #status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="1280" height="720"
+    aria-label="Tidewreck Bay: hold the mouse to charge a cast, release to fish, set the hook on the bite and fight the fish in with the tension bar"></canvas>
+</div>
+<div id="hud">
+  <div id="hint">hold to cast</div>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
